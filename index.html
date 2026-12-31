@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Meadowbrook Green — UK 3D House Walkthrough &amp; Buyer Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">MG</div>
+      <div>
+        <span class="brand-title">Meadowbrook Green</span>
+        <span class="brand-sub">Surrey Heritage Residences &middot; 3D Interactive Showhome</span>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="#stage-section" class="nav-link">3D Walkthrough</a>
+      <a href="#listings-section" class="nav-link">UK House Listings</a>
+      <button id="btn-open-studio-top" class="btn-primary-sm" type="button">Buyer Requirements</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero 3D Stage + Live Buyer Guide & Requirements Studio -->
+    <section id="stage-section" class="stage-section">
+      <div class="stage-layout" id="stage-layout">
+        <div class="viewer-shell">
+          <div id="viewer-stage" class="viewer-stage" aria-label="Interactive 3D house walkthrough"></div>
+
+          <div id="viewer-loader" class="viewer-loader" role="status" aria-live="polite">
+            <div class="loader-card">
+              <div class="loader-top">
+                <strong id="loader-title">Loading 3D House Model</strong>
+                <span id="loader-pct">12%</span>
+              </div>
+              <div class="loader-track">
+                <div id="loader-bar-fill" class="loader-fill" style="width:12%"></div>
+              </div>
+              <p id="loader-label" class="loader-sub">Initialising 3D architectural engine&hellip;</p>
+            </div>
+          </div>
+
+          <div class="viewer-badge">
+            <span class="badge-dot"></span>
+            <span id="active-plot-badge">Plots 5 &amp; 6 &middot; Default Model</span>
+          </div>
+
+          <div id="viewer-controls" class="viewer-controls">
+            <button id="btn-mode" type="button">Walk inside</button>
+            <select id="sel-room" aria-label="Go to room"></select>
+            <button id="btn-night" type="button">Evening</button>
+            <button id="btn-cut" type="button">Cut away roof</button>
+            <button id="btn-toggle-studio" class="btn-accent" type="button">Hide Buyer Studio</button>
+          </div>
+
+          <div id="walk-pad" class="walk-pad">
+            <span></span><button data-k="w" type="button" aria-label="Forward">&#9650;</button><span></span>
+            <button data-k="a" type="button" aria-label="Left">&#9664;</button>
+            <button data-k="s" type="button" aria-label="Back">&#9660;</button>
+            <button data-k="d" type="button" aria-label="Right">&#9654;</button>
+          </div>
+
+          <div id="viewer-tip" class="viewer-tip">
+            Drag to orbit, scroll to zoom, tap a door to open it, or click the house to customise
+          </div>
+        </div>
+
+        <!-- Buyer Helper & Requirements Studio -->
+        <aside id="buyer-studio" class="buyer-studio" aria-label="Buyer guide and requirements customiser">
+          <div class="studio-head">
+            <div>
+              <p class="studio-kicker" id="studio-kicker">Plots 5 &amp; 6 &middot; Semi-Detached</p>
+              <h1 id="studio-title" class="studio-title">The Meadowbrook Pair</h1>
+              <p id="studio-location" class="studio-loc">Meadowbrook Green, Woking, Surrey GU21</p>
+            </div>
+            <div class="studio-price-box">
+              <span class="price-label">Configured Guide</span>
+              <strong id="studio-total-price" class="price-value">&pound;545,000</strong>
+            </div>
+          </div>
+
+          <div class="studio-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="guide" role="tab" aria-selected="true" type="button">Buyer Guide &amp; Rooms</button>
+            <button class="tab-btn" data-tab="spec" role="tab" aria-selected="false" type="button">3D Spec &amp; Upgrades</button>
+            <button class="tab-btn" data-tab="request" role="tab" aria-selected="false" type="button">Your Requirements</button>
+          </div>
+
+          <div class="studio-body">
+            <!-- Tab 1: Buyer Guide & Interactive Room Schedule -->
+            <div class="tab-panel active" id="panel-guide">
+              <p id="studio-summary" class="studio-summary"></p>
+
+              <div class="facts-grid" id="facts-grid"></div>
+
+              <div class="panel-block" id="floorplan-map-block">
+                <div class="block-head">
+                  <h2>Architectural Floorplan &amp; Elevation Map</h2>
+                  <span class="block-hint">Tap map to enlarge</span>
+                </div>
+                <div id="floorplan-map-container" class="floorplan-map-container"></div>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h2>Interactive Room Dimensions</h2>
+                  <span class="block-hint">Click any room to step inside 3D</span>
+                </div>
+                <div id="rooms-schedule" class="rooms-schedule"></div>
+              </div>
+
+              <div class="panel-block">
+                <h2>Buyer Advisory Notes</h2>
+                <ul id="buyer-guidance-list" class="guidance-list"></ul>
+              </div>
+
+              <div class="panel-actions">
+                <button class="btn-primary full" id="btn-goto-spec" type="button">Customise Finishes &amp; Requirements &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Tab 2: Live 3D Spec & Upgrades -->
+            <div class="tab-panel" id="panel-spec">
+              <div class="panel-block">
+                <div class="block-head">
+                  <h2>Exterior Brickwork / Cladding</h2>
+                  <span id="label-facade" class="spec-selected">Heritage Red Brick</span>
+                </div>
+                <div id="swatches-facade" class="swatch-row"></div>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h2>Front Entrance Door Colour</h2>
+                  <span id="label-door" class="spec-selected">Heritage Sage</span>
+                </div>
+                <div id="swatches-door" class="swatch-row"></div>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h2>Shaker Kitchen Cabinetry</h2>
+                  <span id="label-cabinet" class="spec-selected">Sage Shaker</span>
+                </div>
+                <div id="swatches-cabinet" class="swatch-row"></div>
+              </div>
+
+              <div class="panel-block">
+                <div class="block-head">
+                  <h2>Optional Buyer Upgrades</h2>
+                  <span class="block-hint">Solar &amp; EV update live on the 3D house</span>
+                </div>
+                <div id="upgrades-list" class="upgrades-list"></div>
+              </div>
+
+              <div class="price-breakdown">
+                <div class="breakdown-row">
+                  <span>Base Plot Price</span>
+                  <span id="base-price-display">&pound;545,000</span>
+                </div>
+                <div class="breakdown-row">
+                  <span>Selected Upgrades (<span id="upgrades-count">0</span>)</span>
+                  <span id="upgrades-price-display">+&pound;0</span>
+                </div>
+                <div class="breakdown-row total">
+                  <span>Estimated Total Spec</span>
+                  <span id="total-price-display">&pound;545,000</span>
+                </div>
+              </div>
+
+              <div class="panel-actions">
+                <button class="btn-primary full" id="btn-goto-request" type="button">Review &amp; Send Requirements &rarr;</button>
+              </div>
+            </div>
+
+            <!-- Tab 3: Buyer Requirements Form & Summary -->
+            <div class="tab-panel" id="panel-request">
+              <form id="requirements-form" class="req-form">
+                <div class="form-row">
+                  <label for="req-plot">Preferred Plot</label>
+                  <select id="req-plot" required></select>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="req-position">Buying Position</label>
+                    <select id="req-position">
+                      <option value="First-Time Buyer">First-Time Buyer</option>
+                      <option value="Chain-Free / Cash Buyer">Chain-Free / Cash Buyer</option>
+                      <option value="Subject to Sale (SSTC)">Selling Existing Property</option>
+                      <option value="Part Exchange Enquiry">Part Exchange Enquiry</option>
+                    </select>
+                  </div>
+                  <div class="form-row">
+                    <label for="req-timeline">Target Move-In</label>
+                    <select id="req-timeline">
+                      <option value="Within 3 months">Within 3 months</option>
+                      <option value="3 - 6 months" selected>3 &ndash; 6 months</option>
+                      <option value="6 - 12 months">6 &ndash; 12 months</option>
+                      <option value="Flexible / Off-plan">Flexible / Off-plan</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="panel-block">
+                  <div class="block-head">
+                    <h2>Quick Structural / Spec Requests</h2>
+                    <span class="block-hint">Tap to add to notes</span>
+                  </div>
+                  <div id="quick-presets" class="preset-chips"></div>
+                </div>
+
+                <div class="form-row">
+                  <label for="req-notes">Custom Buyer Requirements &amp; Layout Notes</label>
+                  <textarea id="req-notes" rows="3" placeholder="e.g., Convert study into dining snug, add extra double sockets in kitchen island, request south-west garden orientation..."></textarea>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-row">
+                    <label for="req-name">Full Name</label>
+                    <input id="req-name" type="text" placeholder="e.g., Oliver Bennett" required>
+                  </div>
+                  <div class="form-row">
+                    <label for="req-email">Email Address</label>
+                    <input id="req-email" type="email" placeholder="oliver@example.co.uk" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <label for="req-phone">UK Telephone (Optional)</label>
+                  <input id="req-phone" type="tel" placeholder="07700 900123">
+                </div>
+
+                <button type="submit" class="btn-primary full">Generate Buyer Requirement Sheet</button>
+              </form>
+
+              <div id="req-confirmation" class="req-confirmation hidden">
+                <div class="confirm-badge">Specification Saved</div>
+                <h3>Your Bespoke Buyer Brief is Ready</h3>
+                <pre id="req-summary-text" class="req-summary-pre"></pre>
+                <div class="confirm-actions">
+                  <button id="btn-copy-brief" type="button" class="btn-secondary">Copy Summary</button>
+                  <button id="btn-edit-brief" type="button" class="btn-primary-sm">Edit Requirements</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- UK House Models Listing Section Below -->
+    <section id="listings-section" class="listings-section">
+      <div class="listings-inner">
+        <div class="listings-header">
+          <div>
+            <span class="section-eyebrow">Meadowbrook Green Development &middot; Surrey</span>
+            <h2 class="section-title">Explore All UK House Models</h2>
+            <p class="section-desc">
+              Select any residence below to load its interactive 3D walkthrough above, inspect exact metric &amp; imperial room sizes, and configure your bespoke buyer requirements.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter UK house types">
+            <button class="filter-btn active" data-filter="all" type="button">All Models (3)</button>
+            <button class="filter-btn" data-filter="Semi-Detached" type="button">Semi-Detached</button>
+            <button class="filter-btn" data-filter="Detached" type="button">Detached</button>
+            <button class="filter-btn" data-filter="Country Stone" type="button">Country Stone</button>
+          </div>
+        </div>
+
+        <div id="house-grid" class="house-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Meadowbrook Green Showhome Portal</strong> &mdash; Interactive 3D UK Residential Architectural Showcase
+      </div>
+      <div class="footer-note">
+        Dimensions shown in millimetres &amp; feet/inches for guidance. All 3D interiors &amp; specifications are customisable pre-exchange.
+      </div>
+    </div>
+  </footer>
+
+  <div id="map-lightbox" class="map-lightbox hidden" role="dialog" aria-modal="true" aria-label="Full-size architectural floorplan map">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <strong id="lightbox-title">Architectural Floorplan &amp; Brochure Reference</strong>
+        <button id="btn-close-lightbox" type="button" class="btn-secondary">Close</button>
+      </div>
+      <div id="lightbox-body" class="lightbox-body"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/data/houses.js"></script>
+  <script src="js/models/shared.js"></script>
+  <script src="js/models/plots56.js"></script>
+  <script src="js/models/oakridge.js"></script>
+  <script src="js/models/cotswold-manor.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
